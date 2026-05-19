@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Lost & Found System</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-icon">⌁</span>
+        <span>Campus Lost & Found</span>
+      </div>
+      <div class="nav-actions">
+        <span id="currentUser" class="current-user"></span>
+        <button id="logoutBtn" class="logout-btn hidden" type="button">Logout</button>
+        <a href="/api-docs" target="_blank" class="docs-link">Swagger API Docs</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="eyebrow">System Analysis & Design Project · JWT Authentication</p>
+        <h1>Report, track, and recover lost campus items.</h1>
+        <p class="hero-text">
+          A secure CRUD web application where every user can only view and manage their own lost/found item records.
+        </p>
+      </div>
+      <div class="stats-card">
+        <span id="totalItems">0</span>
+        <p>Your Records</p>
+      </div>
+    </section>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="panel auth-panel">
+      <div class="section-title">
+        <h2>Account Access</h2>
+        <p>Register or login first. JWT protects the API and separates each user's data.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="showLoginBtn" class="tab-btn active" type="button">Login</button>
+        <button id="showRegisterBtn" class="tab-btn" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>
+          Email
+          <input id="loginEmail" type="email" placeholder="student@example.com" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" placeholder="At least 6 characters" required />
+        </label>
+        <p id="loginError" class="error-message"></p>
+        <button class="primary-btn full-width" type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <label>
+          Full Name
+          <input id="registerName" type="text" placeholder="Moaz Gad" required />
+        </label>
+        <label>
+          Email
+          <input id="registerEmail" type="email" placeholder="student@example.com" required />
+        </label>
+        <label>
+          Password
+          <input id="registerPassword" type="password" placeholder="At least 6 characters" required />
+        </label>
+        <p id="registerError" class="error-message"></p>
+        <button class="primary-btn full-width" type="submit">Create Account</button>
+      </form>
+    </section>
+
+    <section id="appSection" class="app-grid hidden">
+      <section class="panel form-panel">
+        <div class="section-title">
+          <h2 id="formTitle">Add Item</h2>
+          <p>Fill in clear item details to make recovery easier.</p>
+        </div>
+
+        <form id="itemForm" novalidate>
+          <input type="hidden" id="itemId" />
+
+          <div class="form-grid">
+            <label>
+              Item Title
+              <input id="title" type="text" placeholder="e.g. Student ID Card" required />
+            </label>
+
+            <label>
+              Category
+              <select id="category" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>ID Cards</option>
+                <option>Bags</option>
+                <option>Clothing</option>
+                <option>Keys</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>
+              Status
+              <select id="status" required>
+                <option>Lost</option>
+                <option>Found</option>
+                <option>Claimed</option>
+              </select>
+            </label>
+
+            <label>
+              Priority
+              <select id="priority" required>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+
+            <label>
+              Location
+              <input id="location" type="text" placeholder="e.g. Main Library" required />
+            </label>
+
+            <label>
+              Contact Name
+              <input id="contactName" type="text" placeholder="Your name" required />
+            </label>
+
+            <label>
+              Contact Email
+              <input id="contactEmail" type="email" placeholder="student@example.com" required />
+            </label>
+          </div>
+
+          <label>
+            Description
+            <textarea id="description" rows="4" placeholder="Describe color, brand, unique marks, or contents." required></textarea>
+          </label>
+
+          <p id="formError" class="error-message"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="submitBtn">Add Item</button>
+            <button type="button" class="secondary-btn" id="resetBtn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-title list-title">
+          <div>
+            <h2>My Item Records</h2>
+            <p>Search, filter, edit, or delete your own reported items.</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search title, description, or location" />
+          <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option>Lost</option>
+            <option>Found</option>
+            <option>Claimed</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+            <option>Electronics</option>
+            <option>Books</option>
+            <option>ID Cards</option>
+            <option>Bags</option>
+            <option>Clothing</option>
+            <option>Keys</option>
+            <option>Other</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">All priorities</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div id="itemsList" class="items-list"></div>
+        <p id="emptyState" class="empty-state">No items found yet. Add the first report.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "campus-lost-found-system-jwt-final",
+  "version": "3.0.0",
+  "description": "Campus Lost and Found System with JWT authentication, user-specific data isolation, Express, Vanilla JavaScript, SQLite, Swagger, and Jest.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "jest --runInBand",
+    "lint": "node --check backend/server.js && node --check backend/src/services/itemService.js && node --check backend/src/services/authService.js && node --check frontend/assets/app.js"
+  },
+  "keywords": ["jwt", "authentication", "crud", "express", "vanilla-js", "swagger", "sqlite", "lost-and-found"],
+  "author": "Moaz Gad",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "sql.js": "^1.10.3",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^9.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
